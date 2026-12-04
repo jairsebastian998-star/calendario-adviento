@@ -250,7 +250,6 @@
           <div id="juego-texto" style="font-size: 1.3rem; font-weight: bold; color: #d81b60; cursor: pointer; padding: 20px; border: 2px dashed #f06292; border-radius: 15px; background: #fff0f5;">
             Toca aquí... 👆
           </div>
-          <p id="juego-contador" style="margin-top: 15px; color: #7b4b61; font-size: 0.9rem;">(0 de 12)</p>
         ` 
       },
       5: { titulo: "Día 5 🌸", texto: "Tienes una sonrisa que ilumina hasta mis días más grises. ✨" },
@@ -345,10 +344,6 @@
           }
         });
       }
-    }
-      
-      modalBody.innerHTML = contenidoHTML;
-      modal.classList.add("show");
     }
     
     closeBtn.onclick = () => modal.classList.remove("show");
