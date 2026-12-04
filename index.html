@@ -311,6 +311,44 @@
       
       modalBody.innerHTML = contenidoHTML;
       modal.classList.add("show");
+
+      // 🎮 LÓGICA DEL JUEGO DEL DÍA 4 🎮
+      if (dia === 4) {
+        let toques = 0;
+        const cajaTexto = document.getElementById("juego-texto");
+        const contador = document.getElementById("juego-contador");
+        
+        const mensajes = [
+          "Toca aquí... 👆",
+          "Otra vez... 👇",
+          "Sigue tocando...",
+          "Te falta un poquito...",
+          "¡Más rápido! 🏃‍♀️",
+          "No te rindas...",
+          "Estás muy cerca...",
+          "¡No pares! 🚀",
+          "La última...",
+          "¡Mentira, faltan más! 😂",
+          "Ahora sí, el último toque...",
+          "¡JAJAJA! Te amo muchísimo 💖"
+        ];
+
+        cajaTexto.addEventListener("click", () => {
+          if (toques < 11) {
+            toques++;
+            cajaTexto.textContent = mensajes[toques];
+            contador.textContent = `(${toques} de 12)`;
+            
+            // Un pequeño efecto de "latido" cada vez que toca
+            cajaTexto.style.transform = "scale(0.95)";
+            setTimeout(() => cajaTexto.style.transform = "scale(1)", 100);
+          }
+        });
+      }
+    }
+      
+      modalBody.innerHTML = contenidoHTML;
+      modal.classList.add("show");
     }
     
     closeBtn.onclick = () => modal.classList.remove("show");
