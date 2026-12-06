@@ -252,7 +252,34 @@
           </div>
         ` 
       },
-      5: { titulo: "Día 5 🤍", texto: "Amorchitoo, espero que te haya gustado el triangulo que te compraste, se que no te di mucho, pero lo poco que tuve me gusto dartelo en intentar consentirte, espero que en un futuro nos podemos dar mejores gustitos y que seamos muy felices, te quiero mucho mucho mucho muchisimo, te mando un besitoo, se que es algo irrespetuoso, pero que rica mujer eres, me gusta todo de ti, desde tus cabellos que huelen rico rico hasta tus pies chiquitos bonitos, ni hablar de esa boquita que me gusta tanto" },
+      5: { titulo: "Día 5 🌸", texto: "Tienes una sonrisa que ilumina hasta mis días más grises. ✨" },
+      6: { 
+        titulo: "Día 6 🥠", 
+        texto: `
+          <div style="text-align: center; padding: 10px;">
+            <p id="instruccion-galleta" style="color: #7b4b61; font-weight: bold; margin-bottom: 15px;">Toca la galleta 3 veces para abrirla 👇</p>
+            
+            <!-- La galleta -->
+            <div id="galleta-click" 
+                 style="font-size: 5rem; cursor: pointer; transition: transform 0.1s; user-select: none; display: inline-block;"
+                 onclick="romperGalleta()">
+              🥠
+            </div>
+            
+            <!-- El mensaje oculto -->
+            <div id="mensaje-fortuna" style="display: none; background: #fdf5e6; border: 3px double #d2b48c; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-top: 15px; animation: pop 0.5s ease;">
+              <h3 style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #8b4513; margin-bottom: 10px;">Decreto de Amor</h3>
+              <p style="font-family: 'Georgia', serif; font-size: 0.95rem; color: #5c3a4d; line-height: 1.6;">
+                Yo, Jair, declaro en este día 6 de diciembre que:<br><br>
+                Eres la mujer más hermosa del mundo mundial.<br>
+                Me encanta tu sonrisa, ojos, frente, cachetes, voz, nariz, axila, me encanta todo de ti jaaj y tu forma de ser.<br>
+                Y tengo prohibido dejarte de amar.<br><br>
+                <b>Firmado: Tu novio que te ama mucho mucho mucho. 💖</b>
+              </p>
+            </div>
+          </div>
+        ` 
+      },
       24: { titulo: "Día 24 ❤️", texto: "¡Feliz Nochebuena, Deysi! Eres mi mejor regalo. Te amo muchísimo. 💘" }
     };
 
@@ -315,7 +342,6 @@
       if (dia === 4) {
         let toques = 0;
         const cajaTexto = document.getElementById("juego-texto");
-        const contador = document.getElementById("juego-contador");
         
         const mensajes = [
           "Toca aquí... 👆",
@@ -336,7 +362,6 @@
           if (toques < 11) {
             toques++;
             cajaTexto.textContent = mensajes[toques];
-            contador.textContent = `(${toques} de 12)`;
             
             // Un pequeño efecto de "latido" cada vez que toca
             cajaTexto.style.transform = "scale(0.95)";
@@ -345,6 +370,30 @@
         });
       }
     }
+
+    // 🍪 LÓGICA DE LA GALLETA DEL DÍA 6 (GLOBAL) 🍪
+    let toquesGalleta = 0;
+
+    window.romperGalleta = function() {
+      toquesGalleta++;
+      const galleta = document.getElementById("galleta-click");
+      const instruccion = document.getElementById("instruccion-galleta");
+      const mensaje = document.getElementById("mensaje-fortuna");
+
+      if (toquesGalleta === 1) {
+        instruccion.textContent = "¡Uy! Casi... Toca 2 veces más 👇";
+        galleta.style.transform = "scale(0.8) rotate(-10deg)";
+        setTimeout(() => galleta.style.transform = "scale(1) rotate(0deg)", 100);
+      } else if (toquesGalleta === 2) {
+        instruccion.textContent = "¡Solo falta 1 toque! 👇";
+        galleta.style.transform = "scale(0.8) rotate(-10deg)";
+        setTimeout(() => galleta.style.transform = "scale(1) rotate(0deg)", 100);
+      } else if (toquesGalleta === 3) {
+        galleta.style.display = "none";
+        instruccion.style.display = "none";
+        mensaje.style.display = "block";
+      }
+    };
     
     closeBtn.onclick = () => modal.classList.remove("show");
     modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("show"); };
